@@ -77,7 +77,7 @@ if (allowedOrigins == null || allowedOrigins.Length == 0)
 {
     allowedOrigins = new[]
     {
-        "https://ecommerce-frontend-mu-mocha.vercel.app",
+        "https://e-store-psi-five.vercel.app",
         "http://localhost:5173"
     };
 }
@@ -97,18 +97,12 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
-<<<<<<< HEAD
     var logger = services.GetRequiredService<ILogger<Program>>();
 
     try
     {
         var dbContext = services.GetRequiredService<ApplicationDbContext>();
         await dbContext.Database.MigrateAsync();
-=======
-    try
-    {
-        var dbContext = services.GetRequiredService<ApplicationDbContext>();
->>>>>>> ccfed8b398d8cae71cc932dc46185e6dce12ec8c
 
         var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
         var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
@@ -119,32 +113,12 @@ using (var scope = app.Services.CreateScope())
         if (!await roleManager.RoleExistsAsync(AppRoles.Customer))
             await roleManager.CreateAsync(new IdentityRole(AppRoles.Customer));
 
-<<<<<<< HEAD
         var adminEmail = builder.Configuration["AdminSeed:Email"];
         var adminPassword = builder.Configuration["AdminSeed:Password"];
 
         if (string.IsNullOrWhiteSpace(adminEmail) || string.IsNullOrWhiteSpace(adminPassword))
         {
             logger.LogWarning("AdminSeed is not configured; skipping admin creation.");
-=======
-        var adminEmail = builder.Configuration["AdminSeed:Email"]!;
-        var adminPassword = builder.Configuration["AdminSeed:Password"]!;
-
-        var adminUser = await userManager.FindByEmailAsync(adminEmail);
-        if (adminUser == null)
-        {
-            var newAdmin = new ApplicationUser
-            {
-                UserName = adminEmail,
-                Email = adminEmail,
-                FullName = "System Admin"
-            };
-            var result = await userManager.CreateAsync(newAdmin, adminPassword);
-            if (result.Succeeded)
-            {
-                await userManager.AddToRoleAsync(newAdmin, AppRoles.Admin);
-            }
->>>>>>> ccfed8b398d8cae71cc932dc46185e6dce12ec8c
         }
         else
         {
@@ -171,25 +145,11 @@ using (var scope = app.Services.CreateScope())
     {
         logger.LogError(ex, "An error occurred during migration/seeding.");
     }
-    catch (Exception ex)
-    {
-        Console.WriteLine($"An error occurred during migration/seeding: {ex.Message}");
-    }
 }
 
 app.UseSwagger();
 app.UseSwaggerUI();
 
-<<<<<<< HEAD
-=======
-app.UseSwagger();
-app.UseSwaggerUI();
-
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-}
->>>>>>> ccfed8b398d8cae71cc932dc46185e6dce12ec8c
 app.UseRouting();
 
 app.UseCors("Frontend");
