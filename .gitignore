@@ -1,0 +1,24 @@
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build folders
+bin/
+obj/
+**/bin/
+**/obj/
+
+# Compiled files
+*.dll
+*.exe
+*.pdb
+
+# Sensitive configuration
+appsettings.Development.json
+appsettings.json
+
+# Publish profiles
+*.pubxml
+*.pubxml.user
