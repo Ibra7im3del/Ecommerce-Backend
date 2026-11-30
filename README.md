@@ -2,7 +2,7 @@
 
 RESTful Web API for an e-commerce store, built with ASP.NET Core, Entity Framework Core, and SQL Server.
 
-**Live Demo (frontend):** https://ecommerce-frontend-mu-mocha.vercel.app
+**Live Demo (frontend):** https://e-store-psi-five.vercel.app/
 **Frontend Repo:** https://github.com/Ibra7im3del/Ecommerce-frontend
 
 ## Features
