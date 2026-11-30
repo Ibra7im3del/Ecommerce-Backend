@@ -1,33 +1,89 @@
-# E-Commerce Backend API
+# 🛒 E-Store — Backend API
 
-RESTful Web API for an e-commerce store, built with ASP.NET Core, Entity Framework Core, and SQL Server.
+RESTful Web API for an e-commerce application, built with **ASP.NET Core**, **Entity Framework Core**, and **SQL Server**. It handles authentication, products, orders, and payment.
 
-**Live Demo (frontend):** https://e-store-psi-five.vercel.app/
-**Frontend Repo:** https://github.com/Ibra7im3del/Ecommerce-frontend
+🔗 **Live API:** https://estoree.runasp.net
+🔗 **Frontend repo:** https://github.com/Ibra7im3del/Ecommerce-Frontend
+🔗 **Live demo:** https://e-store-psi-five.vercel.app
 
-## Features
-- JWT authentication (register / login)
+## ✨ Features
+
+- JWT authentication
 - Role-based authorization (Admin / User)
-- Full CRUD for products and categories
-- Shopping cart, wishlist, and orders
-- SQL Server database managed with EF Core (Code-First)
+- RESTful endpoints for products, cart, and orders
+- Payment integration with Paymob (card) and cash on delivery
+- Entity Framework Core with SQL Server
+- CORS configured for the React frontend
 
-## Tech Stack
-C#, ASP.NET Core Web API, Entity Framework Core, LINQ, SQL Server, JWT
+## 🛠️ Tech Stack
 
-## Main Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/auth/register | Create a new account |
-| POST | /api/auth/login | Log in and get a JWT |
-| GET | /api/products | List all products |
-| GET | /api/wishlist | Get the user's wishlist |
+- C#, .NET, ASP.NET Core Web API
+- Entity Framework Core
+- SQL Server
+- JWT Bearer authentication
+- Paymob payment gateway
+- Hosted on MonsterASP.NET
 
-## Run Locally
-1. Clone the repo
-2. Set your SQL Server connection string and JWT key in `appsettings.Development.json`
-3. Run `dotnet ef database update`
-4. Run `dotnet run`
+## 🚀 Getting Started
 
-## Author
-Ibrahim Adel — [LinkedIn](https://linkedin.com/in/ibra7imadel) | [GitHub](https://github.com/Ibra7im3del)
+### Prerequisites
+- [.NET SDK](https://dotnet.microsoft.com/download)
+- SQL Server (or LocalDB)
+
+### Setup
+
+```bash
+# 1. Clone the repo
+git clone https://github.com/Ibra7im3del/Ecommerce-Backend.git
+cd Ecommerce-Backend
+
+# 2. Configure appsettings.json (placeholders shown)
+```
+
+```json
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "YOUR_CONNECTION_STRING"
+  },
+  "Jwt": {
+    "Key": "YOUR_LONG_RANDOM_SECRET_KEY",
+    "Issuer": "YOUR_ISSUER",
+    "Audience": "YOUR_AUDIENCE"
+  },
+  "Paymob": {
+    "ApiKey": "YOUR_PAYMOB_API_KEY",
+    "IntegrationId": "YOUR_INTEGRATION_ID",
+    "IframeId": "YOUR_IFRAME_ID",
+    "HmacSecret": "YOUR_HMAC_SECRET"
+  }
+}
+```
+
+```bash
+# 3. Apply migrations
+dotnet ef database update
+
+# 4. Run
+dotnet run
+```
+
+> ⚠️ Never commit real secrets. Use `dotnet user-secrets` or environment variables for local development and server settings in production.
+
+> Adjust the config section names above to match your actual `appsettings.json`.
+
+## 🔐 Authentication
+
+Protected endpoints require a JWT in the header:
+
+```
+Authorization: Bearer <your_token>
+```
+
+## 📚 API Documentation
+
+Swagger UI: `/swagger` (once enabled on the server).
+
+## 👤 Author
+
+**Ibrahim Adel** — Full-Stack .NET Developer
+[GitHub](https://github.com/Ibra7im3del) · [LinkedIn](https://linkedin.com/in/ibra7imadel)
